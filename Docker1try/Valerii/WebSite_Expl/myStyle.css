@@ -549,3 +549,80 @@ h1 {
 .active{
     color: yellow;
 }
+.registerPage {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+}
+
+.registerPage h1 {
+    margin: 55px 0 30px;
+    font-size: clamp(36px, 5vw, 50px);
+}
+
+#registrationForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+    padding: 30px;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 16px;
+}
+
+#registrationForm .row {
+    display: grid;
+    gap: 8px;
+}
+
+#registrationForm .full,
+#registrationForm button {
+    grid-column: 1 / -1;
+}
+
+#registrationForm label {
+    font-weight: bold;
+}
+
+#registrationForm input {
+    width: 100%;
+    padding: 12px 14px;
+    color: #fff;
+    background: #111;
+    border: 1px solid #555;
+    border-radius: 7px;
+    font: inherit;
+}
+
+#registrationForm input:focus-visible {
+    outline: 2px solid #ccc;
+    outline-offset: 2px;
+}
+
+#registrationForm button {
+    margin-top: 8px;
+    padding: 14px 22px;
+    color: #111;
+    background: #fff;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#registrationForm button:hover,
+#registrationForm button:focus-visible {
+    background: #ccc;
+}
+
+@media (max-width: 700px) {
+    .registerPage {
+        padding: 0 16px 55px;
+    }
+
+    #registrationForm {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 22px 18px;
+    }
+}

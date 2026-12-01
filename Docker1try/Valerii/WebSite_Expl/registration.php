@@ -34,28 +34,50 @@
             }
             if ($userisOkToBeCreated) {
                 $fileUser = fopen("User.csv", "a");
-                $newUserData = $_POST["username"] . ";" . $_POST["psw"] . ";" . $_POST["emailAddress"] . ";" . $_POST["fullName"] . ";" . $_POST["age"] . ";" . $_POST["homeAddress"] . "\n";
+                $hashedPassword = password_hash($_POST["psw"], PASSWORD_BCRYPT);
+                $newUserData = $_POST["username"] . ";" . $hashedPassword . ";" . $_POST["emailAddress"] . ";" . $_POST["fullName"] . ";" . $_POST["age"] . ";" . $_POST["homeAddress"] . "\n";
                 fputs($fileUser, $newUserData);
                 print("Done.We saved your data");
             } else {
                 print("Sorry.Username is already taken");
             }
         }
-        
     } else {
 
     ?>
-        <h1>Registration form</h1>
-        <form method="POST" id="registrationForm">
-            <div>Username:<input type="text" name="username"></div>
-            <div>Password:<input type="password" name="psw"></div>
-            <div>Password again:<input type="password" name="pswAgain"></div>
-            <div>Your email address:<input type="text" name="emailAddress"></div>
-            <div>Your fullname:<input type="text" name="fullName"></div>
-            <div>Your age:<input type="text" name="age"></div>
-            <div>Your hoem address:<input type="text" name="homeAddress"></div>
-            <button type="submit">Register</button>
-        </form>
+        <main class="registerPage">
+    <h1>Registration form</h1>
+    <form method="POST" id="registrationForm">
+        <div class="row">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="row">
+            <label for="emailAddress">Your email address</label>
+            <input type="email" id="emailAddress" name="emailAddress" required>
+        </div>
+        <div class="row">
+            <label for="psw">Password</label>
+            <input type="password" id="psw" name="psw" required>
+        </div>
+        <div class="row">
+            <label for="pswAgain">Password again</label>
+            <input type="password" id="pswAgain" name="pswAgain" required>
+        </div>
+        <div class="row">
+            <label for="fullName">Your full name</label>
+            <input type="text" id="fullName" name="fullName" required>
+        </div>
+        <div class="row">
+            <label for="age">Your age</label>
+            <input type="number" id="age" name="age" min="1" max="120" required>
+        </div>
+        <div class="row full">
+            <label for="homeAddress">Your home address</label>
+            <input type="text" id="homeAddress" name="homeAddress" required>
+        </div>
+        <button type="submit">Register</button>
+    </form>
     <?php
     }
     ?>
