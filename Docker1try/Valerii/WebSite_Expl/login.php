@@ -9,7 +9,7 @@
 <body>
     <?php
     include_once("commonCode.php");
-    navigatorBar("LOgin", $lang);
+    navigatorBar("Login", $lang);
 
     if (isset($_POST["username"],$_POST["psw"])){
         $fileUser=fopen("User.csv","r");
