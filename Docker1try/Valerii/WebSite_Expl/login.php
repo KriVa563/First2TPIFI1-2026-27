@@ -35,7 +35,7 @@
     }else{
         ?>
      <main class="registerPage">
-    <h1>Registration form</h1>
+    <h1>Login form</h1>
     <form method="POST" id="registrationForm">
         <div class="row">
             <label for="username">Username</label>

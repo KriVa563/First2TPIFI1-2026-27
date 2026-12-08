@@ -9,23 +9,68 @@
 </head>
 
 <body>
-    <?php include_once 'commonCode.php';
+    <?php include_once("commonCode.php");
     navigatorBar("Products", $lang);
-    $namesOfProducts = ["BMW Rims", "R³ Wheels", "OZ Racing Ultraleggera HLT", "BBS SR", "Vossen HF-5 Hybrid Forged(5 lug)", "Vossen VPS-4"];
-    $imagesOfProducts = ["images/jantes1.png", "images/jantes2.png", "images/jantes3.png", "images/jantes4.png", "images/jantes5.png", "images/jantes6.png"];
-    $pricesOfProducts = [963.56, 875.99, 768.99, 650.50, 600.00, 690.00]
     ?>
+    <form>
+        <select name="OptionToCompare">
+            <option value=0 <?= (isset($_GET["PriceToCompareAgainst"]) && $_GET["PriceToCompareAgainst"]==0)?"selected":""?>>Equal</option>
+            <option value=1<?= (isset($_GET["PriceToCompareAgainst"]) && $_GET["PriceToCompareAgainst"]==1)?"selected":""?>>Bigger than</option>
+            <option value=2<?= (isset($_GET["PriceToCompareAgainst"]) && $_GET["PriceToCompareAgainst"]==2)?"selected":""?>>Smaller than</option>
+        </select>
+        <input name="PriceToCompareAgainst" type="number" step="0.01" value="<?= (isset($_GET["PriceToCompareAgainst"])) ? $_GET["PriceToCompareAgainst"] : "" ?>">
+        <button type="submit">Filter</button>
+    </form>
     <div class="AllItems">
         <?php
-        for ($i = 0; $i < count($namesOfProducts); $i++) {
+        $productFile = fopen("Products.csv", "r");
+        fgets($productFile);
 
+        while (!feof($productFile)) {
+            $newProductLine = fgets($productFile);
+            $oneProductArrayItems = explode(";", $newProductLine);
+            if (count($oneProductArrayItems) == 6) {
+                $bDisplayItem = true;
+                if (isset($_GET["OptionToCompare"], $_GET["PriceToCompareAgainst"])) {
+                    if ($_GET["OptionToCompare"] == 0) {
+                        print("Comparing item prices<br>");
+                        print($oneProductArrayItems[2]);
+                        print("Comparing against: ".$_GET["PriceToCompareAgainst"]);
+                        if ($oneProductArrayItems[2] != $_GET["PriceToCompareAgainst"]){
+                            $bDisplayItem = false;
+                        print("Success - Hide This Item");
+                    }
+
+                    if ($_GET["OptionToCompare"] == 1) {
+                        if ($oneProductArrayItems[2] < $_GET["PriceToCompareAgainst"])
+                            $bDisplayItem = false;
+                    }
+                    if ($_GET["OptionToCompare"] == 2) {
+                        if ($oneProductArrayItems[2] > $_GET["PriceToCompareAgainst"])
+                            $bDisplayItem = false;
+                    }
+                }
+                if($bDisplayItem)
+                    {
         ?>
-            <div class="oneItem">
-                <h2><?= $namesOfProducts[$i] ?></h2>
-                <img src=<?= $imagesOfProducts[$i] ?>>
-                <p>Price: <strong><?= $pricesOfProducts[$i] ?> $</strong></p>
-                <button><?= $translations["Product27"] ?></button>
-            </div>
+                <div class="oneItem">
+                    <h2><?= $oneProductArrayItems[0] ?></h2>
+                    <img src="images/<?= $oneProductArrayItems[1] ?>" alt="<?= $oneProductArrayItems[0] ?>">
+                    <p><?= $translations["ProductPrice"] ?><strong><?= $oneProductArrayItems[2] ?></strong></p>
+                    <button><?= $translations["Product27"] ?></button>
+                    <div>
+                        <?=
+                        ($lang == "EN") ? $oneProductArrayItems[3] : $oneProductArrayItems[4];
+                        ?>
+                    </div>
+                    <div><?= $translations["StockText"] ?>:<?= $oneProductArrayItems[5] ?></div>
+                </div>
+
         <?php
-        }
+            }
+        } 
+        }   
+        }     
         ?>
+    </div>
+</body>
